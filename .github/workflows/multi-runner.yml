@@ -1,0 +1,24 @@
+name: Multi Runner Example
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  linux-job:
+    name: Job 1 - Linux Runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Linux Message
+        run: echo "Hello from Linux Runner"
+
+  windows-job:
+    name: Job 2 - Windows Runner
+    runs-on: windows-latest
+    needs: linux-job
+
+    steps:
+      - name: Print Windows Message
+        run: echo "Hello from Windows Runner"
